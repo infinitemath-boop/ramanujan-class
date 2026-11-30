@@ -31,5 +31,8 @@ window.BUILTIN_NOTES = [
   { id:"bn-ana-d3", sid:"ana", day:3, title:"Sequences of Real Numbers", topic:"Sequences", pages:3, sizeBytes:410673, url:"notes/ana-d3.pdf", order:900, createdAt:"2026-11-16T17:00:00.000Z" },
   { id:"bn-ana-d4", sid:"ana", day:4, title:"Problems on Sequences", topic:"Sequence Problems", pages:3, sizeBytes:425096, url:"notes/ana-d4.pdf", order:900, createdAt:"2026-11-18T19:30:00.000Z" },
   { id:"bn-ana-d5", sid:"ana", day:5, title:"Series of Real Numbers", topic:"Series", pages:3, sizeBytes:358661, url:"notes/ana-d5.pdf", order:900, createdAt:"2026-11-18T19:30:00.000Z" },
-  { id:"bn-ana-d6", sid:"ana", day:6, title:"Problems on Series and Metric Spaces", topic:"Metric Spaces", pages:3, sizeBytes:432371, url:"notes/ana-d6.pdf", order:900, createdAt:"2026-11-20T10:00:00.000Z" }
+  { id:"bn-ana-d6", sid:"ana", day:6, title:"Problems on Series and Metric Spaces", topic:"Metric Spaces", pages:3, sizeBytes:432371, url:"notes/ana-d6.pdf", order:900, createdAt:"2026-11-20T10:00:00.000Z" },
+  { id:"bn-ana-d7", sid:"ana", day:7, title:"Metric Spaces II: Completeness, Compactness and Connectedness", topic:"Metric Spaces", pages:4, sizeBytes:393347, url:"notes/ana-d7.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" },
+  { id:"bn-ana-d8", sid:"ana", day:8, title:"Limits and Continuity of Functions", topic:"Continuity", pages:3, sizeBytes:430386, url:"notes/ana-d8.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" },
+  { id:"bn-ana-d9", sid:"ana", day:9, title:"Uniform Continuity and Theorems on Continuous Functions", topic:"Continuity", pages:3, sizeBytes:397638, url:"notes/ana-d9.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" }
 ];
