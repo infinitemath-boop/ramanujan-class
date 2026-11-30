@@ -2,6 +2,7 @@
 // Session sheets ps-<sid>-dN are posted 1 h after the class video; their answer keys (ps-<sid>-dN-key) are added 24 h after the sheet.
 // title is the full name; topic is the short name drawn on the thumbnail. To add a sheet, put the PDF in sheets/ and append here.
 window.BUILTIN_SHEETS = [
+  { id:"ps-ana-sheet-2", sid:"ana", title:"Real Analysis: Problem Sheet 2: Differentiability (CSIR NET Previous Year Questions)", topic:"Differentiability · Sheet 2", info:"47 questions · 2 hours", pages:6, sizeBytes:174316, url:"sheets/ana-sheet-2.pdf", order:950, createdAt:"2026-11-30T15:10:00.000Z" },
   { id:"ps-lin-rank-1", sid:"lin", title:"Rank of a Matrix: Problem Sheet 1 (CSIR NET Previous Year Questions)", topic:"Rank of a Matrix · Sheet 1", info:"30 questions · 60 min", pages:4, sizeBytes:168421, url:"sheets/lin-rank-1.pdf", order:950, createdAt:"2026-10-26T00:00:00.000Z" },
   { id:"ps-lin-d1", sid:"lin", day:1, title:"Day 1 Problem Sheet: Matrix Theory I: Matrices, Trace and Determinants", topic:"Day 1 · Matrix Theory I", info:"10 real CSIR NET/GATE/JAM problems · answers after 24 h", pages:2, sizeBytes:213897, url:"sheets/lin-d1.pdf", order:940, createdAt:"2026-11-01T18:55:01.000Z" },
   { id:"ps-lin-d2", sid:"lin", day:2, title:"Day 2 Problem Sheet: Matrix Theory II–III: Rank and Systems of Linear Equations", topic:"Day 2 · Matrix Theory II–III", info:"10 real CSIR NET/GATE/JAM problems · answers after 24 h", pages:2, sizeBytes:175305, url:"sheets/lin-d2.pdf", order:940, createdAt:"2026-11-01T18:55:02.000Z" },
