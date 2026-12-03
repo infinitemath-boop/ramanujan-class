@@ -34,5 +34,8 @@ window.BUILTIN_NOTES = [
   { id:"bn-ana-d6", sid:"ana", day:6, title:"Problems on Series and Metric Spaces", topic:"Metric Spaces", pages:3, sizeBytes:432371, url:"notes/ana-d6.pdf", order:900, createdAt:"2026-11-20T10:00:00.000Z" },
   { id:"bn-ana-d7", sid:"ana", day:7, title:"Metric Spaces II: Completeness, Compactness and Connectedness", topic:"Metric Spaces", pages:4, sizeBytes:393347, url:"notes/ana-d7.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" },
   { id:"bn-ana-d8", sid:"ana", day:8, title:"Limits and Continuity of Functions", topic:"Continuity", pages:3, sizeBytes:430386, url:"notes/ana-d8.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" },
-  { id:"bn-ana-d9", sid:"ana", day:9, title:"Uniform Continuity and Theorems on Continuous Functions", topic:"Continuity", pages:3, sizeBytes:397638, url:"notes/ana-d9.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" }
+  { id:"bn-ana-d9", sid:"ana", day:9, title:"Uniform Continuity and Theorems on Continuous Functions", topic:"Continuity", pages:3, sizeBytes:397638, url:"notes/ana-d9.pdf", order:900, createdAt:"2026-11-30T16:00:00.000Z" },
+  { id:"bn-ana-d10", sid:"ana", day:10, title:"Differentiable Functions: One and Several Variables", topic:"Differentiation", pages:3, sizeBytes:416712, url:"notes/ana-d10.pdf", order:900, createdAt:"2026-12-03T19:00:00.000Z" },
+  { id:"bn-ana-d11", sid:"ana", day:11, title:"Problems on Differentiability: MVT, Roots, Fixed Points and Taylor", topic:"Differentiation", pages:3, sizeBytes:423134, url:"notes/ana-d11.pdf", order:900, createdAt:"2026-12-03T19:00:00.000Z" },
+  { id:"bn-ana-d12", sid:"ana", day:12, title:"Sequences and Series of Functions", topic:"Sequences and Series of Functions", pages:3, sizeBytes:396891, url:"notes/ana-d12.pdf", order:900, createdAt:"2026-12-03T19:00:00.000Z" }
 ];
