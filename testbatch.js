@@ -22,15 +22,17 @@ const SCHED=[
     syl:"Sequences and series of functions, uniform convergence, power series, functions of several variables, metric spaces, compactness, connectedness, Lebesgue measure and integral" },
   { id:"tb-t8",  code:"T8",  title:"Topology", unit:"Unit 2", date:"2026-12-04",
     syl:"Basis, dense sets, subspace and product topology, separation axioms, connectedness, compactness" },
-  { id:"tb-t9",  code:"T9",  title:"ODE & PDE", unit:"Unit 3", date:"2026-12-06",
+  { id:"tb-t9",  code:"T9",  title:"ODE & PDE", unit:"Unit 3", date:"2026-12-07",
     syl:"Existence and uniqueness, linear ODEs, Sturm–Liouville problems, Green's function; Lagrange and Charpit methods, classification of second-order PDEs, Laplace, heat and wave equations" },
-  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-08",
+  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10",
     syl:"Roots of equations, interpolation, numerical differentiation and integration, numerical solution of ODEs; Euler–Lagrange equation, variational problems" },
-  { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-10",
+  { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-13",
     syl:"Fredholm and Volterra equations, separable kernels, resolvent kernel; generalised coordinates, Lagrange and Hamilton equations, central force, rigid body motion" },
-  { id:"tb-ft1", code:"FT1", title:"Full Test 1", unit:"Units 1–3", date:"2026-12-12",
+  { id:"tb-ft1", code:"FT1", title:"Full Test 1", unit:"Units 1–3", date:"2026-12-16",
     syl:"Complete Units 1–3 + Part A General Aptitude" },
-  { id:"tb-ft2", code:"FT2", title:"Full Test 2", unit:"Units 1–3", date:"2026-12-15",
+  { id:"tb-ft2", code:"FT2", title:"Full Test 2", unit:"Units 1–3", date:"2026-12-20",
+    syl:"Complete Units 1–3 + Part A General Aptitude" },
+  { id:"tb-ft3", code:"FT3", title:"Full Test 3", unit:"Units 1–3", date:"2026-12-23",
     syl:"Complete Units 1–3 + Part A General Aptitude" }
 ];
 const MCQ={ plus:3, minus:0.75 }, MSQ={ plus:4 };
@@ -109,7 +111,7 @@ function body(){
     <button role="tab" data-tbtab="rank" aria-selected="${W.tab==="rank"}">Rank list</button></div>`:"";
   const head=`<div class="wk-head"><div><p class="eyebrow" style="color:var(--gold-ink)">CSIR NET Test Batch · Dec 2026 · ${esc(s.code)} · ${esc(dateLabel(s))}</p><h2 style="font-family:var(--f-display);font-weight:400;margin:4px 0 0">${esc(s.code)} · ${esc(s.title)}</h2></div>${W.phase==="test"?"":tabs}</div>`;
   if(W.phase==="test") return head+testHTML();
-  const top=`<details class="panel tb-wrap" ${W.schedOpen?"open":""}><summary><b>Schedule · 13 papers · 20 Nov – 15 Dec 2026</b><span class="hint">Each paper opens at 6:30 PM · answer key next day 10:00 AM</span></summary>${schedHTML()}</details>`;
+  const top=`<details class="panel tb-wrap" ${W.schedOpen?"open":""}><summary><b>Schedule · 14 papers · 20 Nov – 23 Dec 2026</b><span class="hint">Each paper opens at 6:30 PM · answer key next day 10:00 AM</span></summary>${schedHTML()}</details>`;
   if(!isOpen(s)) return top+head+`<div class="panel"><h3 style="margin:0 0 6px">${esc(s.syl)}</h3><p style="margin:8px 0 0">This paper opens at <b>${esc(when(openAt(s)))}</b>.</p><p class="hint" style="margin:6px 0 0">100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · half of the questions are real CSIR NET / GATE previous-year questions. Detailed answer key at ${esc(when(keyAt(s)))}.</p></div>`;
   if(!t) return top+head+`<div class="panel"><p style="margin:0">The paper is being uploaded. Please check again in a few minutes.</p></div>`;
   if(W.tab==="rank") return top+head+rankHTML();

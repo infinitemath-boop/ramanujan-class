@@ -52,17 +52,18 @@ const TBM_SCHED = [
   { id:"tb-t8", code:"T8", title:"Topology", unit:"Unit 2", date:"2026-12-04",
     syl:"Basis, dense sets, subspace and product topology, separation axioms, connectedness, compactness",
     kw:{ "Compactness":"compact", "Connectedness":"connected|component", "Separation axioms":"hausdorff|regular|normal|T_1|frechet", "Dense sets and Baire":"dense|baire|interior|closure", "Bases, subspace and product topology":"basis|base |product|subspace|quotient|order topology|lower limit|generated" } },
-  { id:"tb-t9", code:"T9", title:"ODE & PDE", unit:"Unit 3", date:"2026-12-06",
+  { id:"tb-t9", code:"T9", title:"ODE & PDE", unit:"Unit 3", date:"2026-12-07",
     syl:"Existence and uniqueness, linear ODEs, Sturm–Liouville problems, Green's function; Lagrange and Charpit methods, classification of second-order PDEs, Laplace, heat and wave equations",
     kw:{ "Existence and uniqueness":"lipschitz|unique|existence|picard|initial value", "Linear ODEs":"wronskian|linearly independent|general solution|y''|y'' ", "Sturm–Liouville and Green's function":"sturm|liouville|eigenvalue|green", "First-order PDEs (Lagrange, Charpit)":"charpit|lagrange|characteristic|integral surface", "Second-order PDEs":"elliptic|hyperbolic|parabolic|laplace|heat|wave" } },
-  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-08",
+  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10",
     syl:"Roots of equations, interpolation, numerical differentiation and integration, numerical solution of ODEs; Euler–Lagrange equation, variational problems",
     kw:{ "Roots of equations":"newton|bisection|secant|raphson|root|convergence", "Interpolation":"interpol|lagrange polynomial|divided difference", "Numerical integration":"trapezoidal|simpson|quadrature|gauss", "Numerical ODE":"euler method|runge|kutta|step", "Calculus of variations":"functional|extremal|euler.lagrange|variation" } },
-  { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-10",
+  { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-13",
     syl:"Fredholm and Volterra equations, separable kernels, resolvent kernel; generalised coordinates, Lagrange and Hamilton equations, central force, rigid body motion",
     kw:{ "Integral equations":"fredholm|volterra|kernel|resolvent|integral equation", "Lagrangian mechanics":"lagrangian|generali[sz]ed coordinate|constraint", "Hamiltonian mechanics":"hamilton|canonical|poisson bracket", "Central force and rigid bodies":"central force|kepler|rigid|moment of inertia|orbit" } },
-  { id:"tb-ft1", code:"FT1", title:"Full Test 1", unit:"Units 1–3", date:"2026-12-12", syl:"Complete Units 1–3 + Part A General Aptitude", kw:{} },
-  { id:"tb-ft2", code:"FT2", title:"Full Test 2", unit:"Units 1–3", date:"2026-12-15", syl:"Complete Units 1–3 + Part A General Aptitude", kw:{} }
+  { id:"tb-ft1", code:"FT1", title:"Full Test 1", unit:"Units 1–3", date:"2026-12-16", syl:"Complete Units 1–3 + Part A General Aptitude", kw:{} },
+  { id:"tb-ft2", code:"FT2", title:"Full Test 2", unit:"Units 1–3", date:"2026-12-20", syl:"Complete Units 1–3 + Part A General Aptitude", kw:{} },
+  { id:"tb-ft3", code:"FT3", title:"Full Test 3", unit:"Units 1–3", date:"2026-12-23", syl:"Complete Units 1–3 + Part A General Aptitude", kw:{} }
 ];
 
 /* ---------------- setup and the timer ---------------- */
@@ -226,7 +227,7 @@ function swotMail_(s, ctx, r, name) {
 
   if (negLost >= 3) T.push("Negative marking cost you " + fmt_(negLost) + " marks (" + mcq.bad + " wrong MCQs). In the real exam this can decide qualification; answer an MCQ only when you can eliminate at least two options.");
   if (r.timeSec && r.timeSec >= 0.95 * TBM.MINUTES * 60) T.push("You used " + timeMin + " of " + TBM.MINUTES + " minutes. Time pressure: do a first pass of sure questions, then come back.");
-  if (N > 1 && r.score < ctx.avg) T.push("Your score is below the batch average (" + fmt_(ctx.avg) + "). The full tests on 12 and 15 Dec cover all units, so close these gaps first.");
+  if (N > 1 && r.score < ctx.avg) T.push("Your score is below the batch average (" + fmt_(ctx.avg) + "). The full tests on 16, 20 and 23 Dec cover all units (exam: 27 Dec), so close these gaps first.");
   if (!S.length) S.push("You completed the paper and every question you attempted is now a learning point. Keep the routine going.");
   if (!W.length) W.push("No weak topic in this paper. Keep revising the previous-year questions so it stays that way.");
   if (!T.length) T.push("No major threat in this paper. Keep up the speed and accuracy in the full tests.");
