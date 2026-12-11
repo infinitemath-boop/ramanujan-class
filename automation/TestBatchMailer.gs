@@ -55,7 +55,7 @@ const TBM_SCHED = [
   { id:"tb-t9", code:"T9", title:"ODE & PDE", unit:"Unit 3", date:"2026-12-07",
     syl:"Existence and uniqueness, linear ODEs, Sturm–Liouville problems, Green's function; Lagrange and Charpit methods, classification of second-order PDEs, Laplace, heat and wave equations",
     kw:{ "Existence and uniqueness":"lipschitz|unique|existence|picard|initial value", "Linear ODEs":"wronskian|linearly independent|general solution|y''|y'' ", "Sturm–Liouville and Green's function":"sturm|liouville|eigenvalue|green", "First-order PDEs (Lagrange, Charpit)":"charpit|lagrange|characteristic|integral surface", "Second-order PDEs":"elliptic|hyperbolic|parabolic|laplace|heat|wave" } },
-  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10",
+  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10", key:"2026-12-12T10:00:00+05:30",
     syl:"Roots of equations, interpolation, numerical differentiation and integration, numerical solution of ODEs; Euler–Lagrange equation, variational problems",
     kw:{ "Roots of equations":"newton|bisection|secant|raphson|root|convergence", "Interpolation":"interpol|lagrange polynomial|divided difference", "Numerical integration":"trapezoidal|simpson|quadrature|gauss", "Numerical ODE":"euler method|runge|kutta|step", "Calculus of variations":"functional|extremal|euler.lagrange|variation" } },
   { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-13",
@@ -294,7 +294,7 @@ function val_(v) {
   return null;
 }
 function openAt_(s) { return new Date(s.open || (s.date + "T18:30:00+05:30")).getTime(); }
-function keyAt_(s) { const d = new Date(s.date + "T10:00:00+05:30"); d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); }
+function keyAt_(s) { if (s.key) return new Date(s.key).getTime(); const d = new Date(s.date + "T10:00:00+05:30"); d.setUTCDate(d.getUTCDate() + 1); return d.getTime(); }
 function istLong_(t) { return Utilities.formatDate(new Date(t), "Asia/Kolkata", "EEE d MMM yyyy, h:mm a") + " IST"; }
 function istTime_(t) { return Utilities.formatDate(new Date(t), "Asia/Kolkata", "h:mm a"); }
 function dateIst_(t) { return Utilities.formatDate(new Date(t), "Asia/Kolkata", "d MMM yyyy"); }
