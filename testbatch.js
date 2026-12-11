@@ -24,7 +24,7 @@ const SCHED=[
     syl:"Basis, dense sets, subspace and product topology, separation axioms, connectedness, compactness" },
   { id:"tb-t9",  code:"T9",  title:"ODE & PDE", unit:"Unit 3", date:"2026-12-07",
     syl:"Existence and uniqueness, linear ODEs, Sturm–Liouville problems, Green's function; Lagrange and Charpit methods, classification of second-order PDEs, Laplace, heat and wave equations" },
-  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10",
+  { id:"tb-t10", code:"T10", title:"Numerical Analysis & Calculus of Variations", unit:"Unit 3", date:"2026-12-10", key:"2026-12-12T10:00:00"+IST,
     syl:"Roots of equations, interpolation, numerical differentiation and integration, numerical solution of ODEs; Euler–Lagrange equation, variational problems" },
   { id:"tb-t11", code:"T11", title:"Integral Equations & Classical Mechanics", unit:"Unit 3", date:"2026-12-13",
     syl:"Fredholm and Volterra equations, separable kernels, resolvent kernel; generalised coordinates, Lagrange and Hamilton equations, central force, rigid body motion" },
@@ -38,7 +38,7 @@ const SCHED=[
 const MCQ={ plus:3, minus:0.75 }, MSQ={ plus:4 };
 const P=()=>window.TB_PAPERS||{}, K=()=>window.TB_KEYS||{};
 const openAt=s=>new Date(s.open||(s.date+"T18:30:00"+IST)).getTime();
-const keyAt=s=>{ const d=new Date(s.date+"T10:00:00"+IST); d.setUTCDate(d.getUTCDate()+1); return d.getTime(); };
+const keyAt=s=>{ if(s.key) return new Date(s.key).getTime(); const d=new Date(s.date+"T10:00:00"+IST); d.setUTCDate(d.getUTCDate()+1); return d.getTime(); };
 const isOpen=s=>Date.now()>=openAt(s);
 const keyOut=s=>Date.now()>=keyAt(s);
 const when=t=>new Date(t).toLocaleString("en-IN",{ timeZone:"Asia/Kolkata", weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit" });
