@@ -1,5 +1,5 @@
 /* CSIR NET Test Batch · December 2026 (course page "Test Batch").
-   Schedule below. Each paper opens at 6:30 PM IST on its date; the detailed answer key opens at 10:00 AM IST the next day.
+   Schedule below. Each paper opens at 6:30 PM IST on its date; the detailed answer key opens at 10:00 AM IST the next day (5:00 AM for the 21–25 Dec papers, via each entry's key field).
    Papers live in tbpapers.js (window.TB_PAPERS, pushed on the test day) and solutions in tbkeys.js (window.TB_KEYS, pushed next morning),
    so the public repository never holds a paper before its day or a solution before its key time.
    Results go to Firestore results/{testId}/entries/{uid}; only attempts submitted before the key opens count for the rank list. */
@@ -32,10 +32,29 @@ const SCHED=[
     syl:"Complete Units 1–3 + Part A General Aptitude" },
   { id:"tb-ft2", code:"FT2", title:"Full Test 2", unit:"Units 1–3", date:"2026-12-20",
     syl:"Complete Units 1–3 + Part A General Aptitude" },
+  /* 21–25 Dec 2026 (user, 21 Dec): subject papers, 70% CSIR NET PYQ + 30% books, key 5:00 AM IST next morning.
+     23 Dec has both FT3 and Linear Algebra (user chose "Keep both", 21 Dec). */
+  { id:"tb-ra", code:"RA", title:"Real Analysis (full syllabus)", unit:"Unit 1", date:"2026-12-21", key:"2026-12-22T05:00:00"+IST,
+    info:"100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · most questions are real CSIR NET previous-year questions",
+    syl:"Real numbers, sequences and series, continuity, differentiability, Riemann integral, sequences and series of functions, functions of several variables, metric spaces, Lebesgue measure and integral" },
+  { id:"tb-ca", code:"CA", title:"Complex Analysis (full syllabus)", unit:"Unit 2", date:"2026-12-22", key:"2026-12-23T05:00:00"+IST,
+    info:"100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · most questions are real CSIR NET previous-year questions",
+    syl:"Analytic functions, Cauchy–Riemann equations, Cauchy's theorem and formula, Liouville, maximum modulus, Taylor and Laurent series, singularities, residues, conformal and Möbius maps" },
   { id:"tb-ft3", code:"FT3", title:"Full Test 3", unit:"Units 1–3", date:"2026-12-23",
-    syl:"Complete Units 1–3 + Part A General Aptitude" }
+    syl:"Complete Units 1–3 + Part A General Aptitude" },
+  { id:"tb-la", code:"LA", title:"Linear Algebra (full syllabus)", unit:"Unit 1", date:"2026-12-23", key:"2026-12-24T05:00:00"+IST,
+    info:"100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · most questions are real CSIR NET previous-year questions",
+    syl:"Vector spaces, linear maps, rank, determinants, eigenvalues, minimal polynomial, diagonalisation, Jordan and rational canonical forms, inner product spaces, quadratic forms" },
+  { id:"tb-aa", code:"AA", title:"Abstract Algebra (full syllabus)", unit:"Unit 2", date:"2026-12-24", key:"2026-12-25T05:00:00"+IST,
+    info:"100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · most questions are real CSIR NET previous-year questions",
+    syl:"Number theory, permutations, groups, Sylow theorems, rings, ideals, UFD, PID, Euclidean domains, polynomial rings, field extensions, Galois theory, finite fields" },
+  { id:"tb-ft", code:"FT", title:"Full Test (Part B + Part C)", unit:"All four subjects", date:"2026-12-25", key:"2026-12-26T05:00:00"+IST, msqPlus:4.75,
+    info:"170 marks · Part B: 25 MCQ (75 marks) + Part C: 20 MSQ (95 marks) · most questions are real CSIR NET previous-year questions",
+    syl:"Real Analysis, Complex Analysis, Linear Algebra and Abstract Algebra: Part B and Part C" }
 ];
 const MCQ={ plus:3, minus:0.75 }, MSQ={ plus:4 };
+const mpOf=id=>((SCHED.find(x=>x.id===id)||{}).msqPlus||MSQ.plus);  // MSQ marks per paper (4.75 for the 170-mark full test)
+const mq=()=>mpOf(S().id);
 const P=()=>window.TB_PAPERS||{}, K=()=>window.TB_KEYS||{};
 const openAt=s=>new Date(s.open||(s.date+"T18:30:00"+IST)).getTime();
 const keyAt=s=>{ if(s.key) return new Date(s.key).getTime(); const d=new Date(s.date+"T10:00:00"+IST); d.setUTCDate(d.getUTCDate()+1); return d.getTime(); };
@@ -48,11 +67,11 @@ const dec=k=>{ try{ return JSON.parse(atob(String(k).split("").reverse().join(""
 function paper(s){
   const p=P()[s.id]; if(!p) return null;
   const a=dec(p.k), sol=K()[s.id]||[], ko=keyOut(s);
-  return { ...s, minutes:p.minutes||90, note:p.note||"", mcq:MCQ, msq:MSQ,
+  return { ...s, minutes:p.minutes||90, note:p.note||"", mcq:MCQ, msq:{ plus:mpOf(s.id) },
     qs:p.qs.map((q,i)=>({ ...q, a:a[i], s:ko&&sol[i]?sol[i]:"" })) };
 }
 const KEYS=["A","B","C","D"];
-const maxOf=t=>t.qs.reduce((s,q)=>s+(q.t==="msq"?MSQ.plus:MCQ.plus),0);
+const maxOf=t=>t.qs.reduce((s,q)=>s+(q.t==="msq"?mpOf(t.id):MCQ.plus),0);
 const nA=t=>t.qs.filter(q=>q.t!=="msq").length;
 const fmt=sec=>{ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); };
 const fs2=n=>String(Math.round(n*100)/100);
@@ -71,7 +90,7 @@ const lastKey=id=>"rc-tb-last-"+(app.session&&app.session.u)+"-"+id;
 
 function answered(k){ const a=W.ans[k]; return T().qs[k].t==="msq"?a.length>0:a!==null; }
 function status(k){ const q=T().qs[k], a=W.ans[k]; if(!answered(k)) return "skip"; return (q.t==="msq"?sameSet(a,q.a):a===q.a)?"ok":"bad"; }
-function marks(k){ const st=status(k), msq=T().qs[k].t==="msq"; return st==="ok"?(msq?MSQ.plus:MCQ.plus):st==="bad"?(msq?0:-MCQ.minus):0; }
+function marks(k){ const st=status(k), msq=T().qs[k].t==="msq"; return st==="ok"?(msq?mq():MCQ.plus):st==="bad"?(msq?0:-MCQ.minus):0; }
 function grade(){ let c=0,w=0,A=0,B=0; T().qs.forEach((q,k)=>{ const st=status(k); if(st==="ok")c++; if(st==="bad")w++; if(q.t==="msq")B+=marks(k); else A+=marks(k); }); return { correct:c, wrong:w, skipped:T().qs.length-c-w, secA:A, secB:B, score:A+B }; }
 const remaining=()=>T().minutes*60-(Date.now()-W.start)/1000;
 
@@ -111,8 +130,8 @@ function body(){
     <button role="tab" data-tbtab="rank" aria-selected="${W.tab==="rank"}">Rank list</button></div>`:"";
   const head=`<div class="wk-head"><div><p class="eyebrow" style="color:var(--gold-ink)">CSIR NET Test Batch · Dec 2026 · ${esc(s.code)} · ${esc(dateLabel(s))}</p><h2 style="font-family:var(--f-display);font-weight:400;margin:4px 0 0">${esc(s.code)} · ${esc(s.title)}</h2></div>${W.phase==="test"?"":tabs}</div>`;
   if(W.phase==="test") return head+testHTML();
-  const top=`<details class="panel tb-wrap" ${W.schedOpen?"open":""}><summary><b>Schedule · 14 papers · 20 Nov – 23 Dec 2026</b><span class="hint">Each paper opens at 6:30 PM · answer key next day 10:00 AM</span></summary>${schedHTML()}</details>`;
-  if(!isOpen(s)) return top+head+`<div class="panel"><h3 style="margin:0 0 6px">${esc(s.syl)}</h3><p style="margin:8px 0 0">This paper opens at <b>${esc(when(openAt(s)))}</b>.</p><p class="hint" style="margin:6px 0 0">100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · half of the questions are real CSIR NET / GATE previous-year questions. Detailed answer key at ${esc(when(keyAt(s)))}.</p></div>`;
+  const top=`<details class="panel tb-wrap" ${W.schedOpen?"open":""}><summary><b>Schedule · ${SCHED.length} papers · 20 Nov – 25 Dec 2026</b><span class="hint">Each paper opens at 6:30 PM · answer key next day (10:00 AM; 5:00 AM from 22 Dec)</span></summary>${schedHTML()}</details>`;
+  if(!isOpen(s)) return top+head+`<div class="panel"><h3 style="margin:0 0 6px">${esc(s.syl)}</h3><p style="margin:8px 0 0">This paper opens at <b>${esc(when(openAt(s)))}</b>.</p><p class="hint" style="margin:6px 0 0">${esc(s.info||"100 marks · 20 MCQ (60 marks) + 10 MSQ (40 marks) · half of the questions are real CSIR NET / GATE previous-year questions")}. Detailed answer key at ${esc(when(keyAt(s)))}.</p></div>`;
   if(!t) return top+head+`<div class="panel"><p style="margin:0">The paper is being uploaded. Please check again in a few minutes.</p></div>`;
   if(W.tab==="rank") return top+head+rankHTML();
   if(W.tab==="key"&&keyOut(s)) return top+head+keyHTML();
@@ -125,7 +144,7 @@ function startHTML(){
       <h3 style="margin:0 0 4px">${esc(s.syl)}</h3>
       <ul class="wk-facts"><li><b>${t.qs.length}</b><span>Questions</span></li><li><b>${t.minutes} min</b><span>Time</span></li><li><b>${maxOf(t)}</b><span>Maximum marks</span></li></ul>
       <div class="wk-sec"><b>Section A · MCQ · Q1–Q${a}</b><span>Exactly one option is correct. +${MCQ.plus} each, −${fs2(MCQ.minus)} for a wrong answer.</span></div>
-      <div class="wk-sec"><b>Section B · MSQ · Q${a+1}–Q${a+b}</b><span>One or more options are correct. +${MSQ.plus} only for the exact set of correct options. No negative marks.</span></div>
+      <div class="wk-sec"><b>Section B · MSQ · Q${a+1}–Q${a+b}</b><span>One or more options are correct. +${mq()} only for the exact set of correct options. No negative marks.</span></div>
       <p class="hint mjx" style="margin-top:12px">${t.note}</p>
     </div>
     <div class="panel" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
@@ -146,7 +165,7 @@ function testHTML(){
     <div class="panel">
       <div class="wk-qmeta"><span class="hint">Section ${msq?"B":"A"} · Question ${i+1} of ${t.qs.length}</span><b class="wk-mtimer" id="tbTimer2">${fmt(remaining())}</b><span class="pill ${msq?"gold":"blue"}">${msq?"MSQ · select all that apply":"MCQ · one correct"}</span></div>
       <p class="wk-q mjx">${q.q}</p>
-      <p class="hint">${msq?`+${MSQ.plus} only for the exact set · no negative marks`:`+${MCQ.plus} if correct · −${fs2(MCQ.minus)} if wrong`}</p>
+      <p class="hint">${msq?`+${mq()} only for the exact set · no negative marks`:`+${MCQ.plus} if correct · −${fs2(MCQ.minus)} if wrong`}</p>
       <div class="wk-opts ${q.t}">${q.o.map((o,k)=>`<button class="wk-opt" data-tbk="${k}" aria-pressed="${sel(k)}"><span class="key">${KEYS[k]}</span><span class="val mjx">${o}</span></button>`).join("")}</div>
       <div class="wk-nav">
         <div><button class="btn ghost sm" data-tbgo="clear" ${answered(i)?"":"disabled"}>Clear answer</button> <button class="btn ghost sm" data-tbgo="mark">${W.mk[i]?"Unmark":"Mark for review"}</button></div>
@@ -168,7 +187,7 @@ const corr=q=>q.t==="msq"?q.a.map(x=>KEYS[x]).join(", "):KEYS[q.a]+". "+q.o[q.a]
 function ansText(q,a){ if(q.t==="msq") return a&&a.length?a.map(x=>KEYS[x]).join(", "):"—"; return a===null||a===undefined?"—":KEYS[a]+". "+q.o[a]; }
 function resultHTML(){
   const s=S(), t=T(), g=grade(), secs=(W.end-W.start)/1000, a=nA(t), ko=keyOut(s);
-  const maxA=a*MCQ.plus, maxB=(t.qs.length-a)*MSQ.plus;
+  const maxA=a*MCQ.plus, maxB=(t.qs.length-a)*mq();
   return `<div class="panel">
     <div class="wk-score"><div><div class="hint">${esc(app.session.name)}</div><div class="wk-big">${fs2(g.score)}<small> / ${maxOf(t)}</small></div></div>
       <div class="wk-tally"><div><b style="color:var(--ok)">${g.correct}</b>Correct</div><div><b style="color:var(--bad)">${g.wrong}</b>Wrong</div><div><b>${g.skipped}</b>Skipped</div><div><b>${fmt(secs)}</b>Time taken</div></div></div>
@@ -182,7 +201,7 @@ function reviewHTML(qs,ans){
   return `<h3 style="font-family:var(--f-display);font-weight:400;margin:6px 0 0">Answers and solutions</h3>
   <div style="display:flex;flex-direction:column;gap:12px">${qs.map((q,k)=>{ const a=ans?ans[k]:undefined, has=ans!=null,
       st=!has||a===null||a===undefined||(Array.isArray(a)&&!a.length)?"skip":(q.t==="msq"?sameSet(a,q.a):a===q.a)?"ok":"bad",
-      m=st==="ok"?(q.t==="msq"?MSQ.plus:MCQ.plus):st==="bad"?(q.t==="msq"?0:-MCQ.minus):0;
+      m=st==="ok"?(q.t==="msq"?mq():MCQ.plus):st==="bad"?(q.t==="msq"?0:-MCQ.minus):0;
     return `<div class="wk-rv ${has?st:""}"><p class="mjx" style="margin:0"><b>Q${k+1}.</b> ${q.q}</p>
       ${has?"":`<ol type="A" class="tb-opts mjx">${q.o.map(o=>`<li>${o}</li>`).join("")}</ol>`}
       <div class="wk-row">${has?`<span class="pill ${st==="ok"?"ok":st==="bad"?"bad":""}">${m>0?"+"+fs2(m):m<0?"−"+fs2(-m):"0"}</span><span>Your answer: <span class="mjx">${ansText(q,a)}</span></span>`:""}
@@ -271,6 +290,6 @@ window.tbTests=()=>SCHED.filter(s=>P()[s.id]).map(s=>{ const p=paper(s); return 
 window.tbHome=()=>{ const s=current(), p=paper(s), open=isOpen(s)&&!keyOut(s)&&p;
   if(!open&&openAt(s)-Date.now()>24*3600e3) return null;
   return { live:!!open, title:"CSIR NET Test Batch · "+s.code+" "+s.title,
-    facts:open?`${p.qs.length} questions · ${p.minutes} minutes · ${maxOf(p)} marks · key ${when(keyAt(s))}`:`Opens ${when(openAt(s))} · 100 marks · MCQ + MSQ` }; };
+    facts:open?`${p.qs.length} questions · ${p.minutes} minutes · ${maxOf(p)} marks · key ${when(keyAt(s))}`:`Opens ${when(openAt(s))} · ${s.msqPlus?"170":"100"} marks · MCQ + MSQ` }; };
 window.TB_SCHEDULE=SCHED;
 })();
